@@ -1,135 +1,139 @@
 # Workflow Templates - Quarkus Native
 
-Repositorio central con plantillas reutilizables para construir y deployar aplicaciones Quarkus nativas con GitHub Actions.
+[![Quarkus](https://img.shields.io/badge/-Quarkus-4695EB?logo=quarkus&logoColor=white)](https://quarkus.io)
+[![GitHub Actions](https://img.shields.io/badge/-GitHub_Actions-2088FF?logo=githubactions&logoColor=white)](https://github.com/features/actions)
+[![GraalVM](https://img.shields.io/badge/-GraalVM_native-F29111?logo=oracle&logoColor=white)](https://www.graalvm.org)
 
-## 📦 Contenido
+Central repository of reusable GitHub Actions templates to build and deploy native Quarkus applications.
 
-### 🔧 Workflows principales:
-- **`.github/workflows/smart-pipeline.yml`** - Pipeline dinámico inteligente
-- **`.github/workflows/build.yml`** - Build de imagen nativa
-- **`.github/workflows/push.yml`** - Push a registry (GHCR/Docker Hub)
-- **`.github/workflows/deploy.yml`** - Deploy al servidor
-- **`.github/workflows/test.yml`** - Tests unitarios e integración
-- **`.github/workflows/quality-check.yml`** - Análisis de calidad
-- **`.github/workflows/security-scan.yml`** - Escaneo de seguridad
+🇪🇸 [Leer en español](./README.es.md)
 
-### 📁 Ejemplos y guías:
-- **`examples/microservice-workflow.yml`** - Workflow listo para copiar
-- **`examples/migration-guide.md`** - Guía de migración paso a paso
-- **`examples/README.md`** - Documentación de ejemplos
+## 📦 Contents
 
-### 🛠️ Scripts de utilidad:
-- **`scripts/deploy.sh`** - Script de deployment
-- **`scripts/healthcheck.sh`** - Verificación de salud
-- **`scripts/status.sh`** - Ver estado de apps
-- **`scripts/validate-setup.sh`** - Validar configuración
+### 🔧 Main workflows
+- **`.github/workflows/smart-pipeline.yml`** - Smart dynamic pipeline
+- **`.github/workflows/build.yml`** - Native image build
+- **`.github/workflows/push.yml`** - Push to a registry (GHCR/Docker Hub)
+- **`.github/workflows/deploy.yml`** - Deploy to your server
+- **`.github/workflows/test.yml`** - Unit and integration tests
+- **`.github/workflows/quality-check.yml`** - Code quality analysis
+- **`.github/workflows/security-scan.yml`** - Security scan
 
-## 🚀 Workflow Dinámico Inteligente
+### 📁 Examples and guides
+- **`examples/microservice-workflow.yml`** - Ready-to-copy workflow
+- **`examples/migration-guide.md`** - Step-by-step migration guide
+- **`examples/README.md`** - Examples documentation
 
-### Un solo archivo que se adapta automáticamente:
+### 🛠️ Utility scripts
+- **`scripts/deploy.sh`** - Deployment script
+- **`scripts/healthcheck.sh`** - Health check
+- **`scripts/status.sh`** - Show app status
+- **`scripts/validate-setup.sh`** - Validate configuration
 
-- **PULL REQUEST** → Tests rápidos (3-5 min)
-- **MAIN** → Deploy a producción (5-8 min)  
-- **DEVELOP/FEATURE** → Pipeline completo (15-20 min)
+## 🚀 Smart dynamic workflow
 
-### 🧠 Detección automática:
-- Detecta la rama y evento automáticamente
-- Ejecuta solo lo necesario para cada entorno
-- Usa secrets de desarrollo o producción según corresponda
-- Fallback inteligente si no tienes entornos separados
+### One file that adapts automatically
 
-## 📁 Uso en tu proyecto
+- **PULL REQUEST** → Fast tests (3-5 min)
+- **MAIN** → Production deploy (5-8 min)
+- **DEVELOP/FEATURE** → Full pipeline (15-20 min)
 
-### 🔄 Si ya tienes un workflow:
-👉 **Ve a `examples/migration-guide.md`** para migración paso a paso
+### 🧠 Automatic detection
+- Detects the branch and event automatically
+- Runs only what each environment needs
+- Uses development or production secrets accordingly
+- Smart fallback if you do not have separate environments
 
-### 🆕 Si es un proyecto nuevo:
-👉 **Copia `examples/microservice-workflow.yml`** a tu proyecto
+## 📁 Using it in your project
 
-### ⚡ Uso rápido:
+### 🔄 If you already have a workflow
+👉 **See `examples/migration-guide.md`** for a step-by-step migration
 
-### `.github/workflows/build-and-deploy.yml`
+### 🆕 If it is a new project
+👉 **Copy `examples/microservice-workflow.yml`** into your project
 
-1. **Copia** `examples/microservice-workflow.yml`
-2. **Pégalo** como `.github/workflows/ci-cd.yml` en tu microservicio
-3. **Configura** los secrets necesarios
-4. **Haz push** y listo
+### ⚡ Quick start
 
-**Ejemplo completo en:** `examples/microservice-workflow.yml`
+1. **Copy** `examples/microservice-workflow.yml`
+2. **Paste it** as `.github/workflows/ci-cd.yml` in your microservice
+3. **Configure** the required secrets
+4. **Push** and you are done
 
-## 🎯 Comportamiento automático:
+**Full example:** `examples/microservice-workflow.yml`
 
-| Evento | Rama | Pipeline | Tiempo | Acciones |
+## 🎯 Automatic behavior
+
+| Event | Branch | Pipeline | Time | Actions |
 |--------|------|----------|--------|----------|
-| **Pull Request** | cualquiera | Tests básicos | 3-5 min | Solo unit tests |
-| **Push** | `main` | Producción | 5-8 min | Build → Push → Deploy |
-| **Push** | `develop`, `feature/*` | Desarrollo | 15-20 min | Tests → Quality → Security → Build → Deploy |
+| **Pull Request** | any | Basic tests | 3-5 min | Unit tests only |
+| **Push** | `main` | Production | 5-8 min | Build → Push → Deploy |
+| **Push** | `develop`, `feature/*` | Development | 15-20 min | Tests → Quality → Security → Build → Deploy |
 
-## 🔒 Seguridad mejorada:
+## 🔒 Security
 
-- ✅ **Secrets protegidos** - No se exponen como outputs
-- ✅ **Fallback inteligente** - Usa secrets de producción si no hay de desarrollo
-- ✅ **Detección automática** - Identifica qué secrets están disponibles
+- ✅ **Protected secrets** - Never exposed as outputs
+- ✅ **Smart fallback** - Uses production secrets when development ones are missing
+- ✅ **Automatic detection** - Identifies which secrets are available
 
-## 📋 Secrets requeridos en tu proyecto
+## 📋 Secrets required in your project
 
-### Secrets obligatorios (mínimo para funcionar):
-| Secret | Descripción | Ejemplo |
+### Required secrets (minimum to work)
+| Secret | Description | Example |
 |--------|------------|---------|
-| `SSH_HOST` | IP o dominio del servidor de producción | `192.168.1.100` |
-| `SSH_USER` | Usuario SSH de producción | `ubuntu` |
-| `SSH_PRIVATE_KEY` | Clave privada SSH | `-----BEGIN...` |
-| `DEPLOY_PATH` | Ruta en servidor de producción | `/opt/apps/mi-app` |
+| `SSH_HOST` | Production server IP or domain | `192.168.1.100` |
+| `SSH_USER` | Production SSH user | `ubuntu` |
+| `SSH_PRIVATE_KEY` | SSH private key | `-----BEGIN...` |
+| `DEPLOY_PATH` | Path on the production server | `/opt/apps/my-app` |
 
-### Secrets opcionales para entornos separados:
-| Secret | Descripción | Ejemplo |
+### Optional secrets for separate environments
+| Secret | Description | Example |
 |--------|------------|---------|
-| `DEV_SSH_HOST` | Servidor de desarrollo | `192.168.1.101` |
-| `DEV_SSH_USER` | Usuario SSH de desarrollo | `ubuntu` |
-| `DEV_SSH_PRIVATE_KEY` | Clave SSH de desarrollo | `-----BEGIN...` |
-| `DEV_DEPLOY_PATH` | Ruta en servidor de desarrollo | `/opt/apps-dev/mi-app` |
-| `DEV_DB_USERNAME` | Usuario BD de desarrollo | `dev_user` |
-| `DEV_DB_PASSWORD` | Password BD de desarrollo | `dev_pass` |
+| `DEV_SSH_HOST` | Development server | `192.168.1.101` |
+| `DEV_SSH_USER` | Development SSH user | `ubuntu` |
+| `DEV_SSH_PRIVATE_KEY` | Development SSH key | `-----BEGIN...` |
+| `DEV_DEPLOY_PATH` | Path on the development server | `/opt/apps-dev/my-app` |
+| `DEV_DB_USERNAME` | Development DB user | `dev_user` |
+| `DEV_DB_PASSWORD` | Development DB password | `dev_pass` |
 
-### Secrets para GitHub Container Registry (GHCR):
-**Opción A: Automático (recomendado)**
-- No necesitas configurar secrets adicionales
-- Usa automáticamente `GITHUB_TOKEN` y `github.actor`
-- Funciona out-of-the-box
+### Secrets for GitHub Container Registry (GHCR)
+**Option A: Automatic (recommended)**
+- No extra secrets needed
+- Uses `GITHUB_TOKEN` and `github.actor` automatically
+- Works out of the box
 
-**Opción B: Con Personal Access Token (para más control)**
-| Secret | Descripción | Ejemplo |
+**Option B: Personal Access Token (more control)**
+| Secret | Description | Example |
 |--------|------------|---------|
-| `GHCR_USERNAME` | Tu usuario de GitHub | `carlosorbegoso` |
-| `GHCR_PAT` | Personal Access Token con permisos `write:packages` | `ghp_xxxx` |
+| `GHCR_USERNAME` | Your GitHub username | `carlosorbegoso` |
+| `GHCR_PAT` | Personal Access Token with `write:packages` | `ghp_xxxx` |
 
-### Secrets para Docker Hub (alternativo):
-| Secret | Descripción | Ejemplo |
+### Secrets for Docker Hub (alternative)
+| Secret | Description | Example |
 |--------|------------|---------|
-| `DOCKER_USERNAME` | Usuario Docker Hub | `migueldocker` |
-| `DOCKER_PASSWORD` | Token Docker Hub | `dckr_pat_xxxx` |
+| `DOCKER_USERNAME` | Docker Hub user | `migueldocker` |
+| `DOCKER_PASSWORD` | Docker Hub token | `dckr_pat_xxxx` |
 
-### Secrets opcionales:
-| Secret | Descripción | Ejemplo |
+### Optional secrets
+| Secret | Description | Example |
 |--------|------------|---------|
-| `DB_USERNAME` | Usuario de base de datos | `app_user` |
-| `DB_PASSWORD` | Contraseña de base de datos | `secure_password` |
+| `DB_USERNAME` | Database user | `app_user` |
+| `DB_PASSWORD` | Database password | `secure_password` |
 
-### Variables disponibles en docker-compose.yml:
-| Variable | Descripción | Valor por defecto |
+### Variables available in docker-compose.yml
+| Variable | Description | Default |
 |----------|-------------|-------------------|
-| `${DOCKER_IMAGE}` | Imagen Docker a deployar | Generada automáticamente |
-| `${PROJECT_NAME}` | Nombre del proyecto | Nombre del repositorio |
-| `${APP_NAME}` | Nombre de la aplicación | Igual que PROJECT_NAME |
-| `${DB_USERNAME}` | Usuario de base de datos | Del secret |
-| `${DB_PASSWORD}` | Contraseña de base de datos | Del secret |
-| `${DB_JDBC_URL}` | URL de conexión a BD | `jdbc:postgresql://localhost:5432/${PROJECT_NAME}` |
+| `${DOCKER_IMAGE}` | Docker image to deploy | Generated automatically |
+| `${PROJECT_NAME}` | Project name | Repository name |
+| `${APP_NAME}` | Application name | Same as PROJECT_NAME |
+| `${DB_USERNAME}` | Database user | From the secret |
+| `${DB_PASSWORD}` | Database password | From the secret |
+| `${DB_JDBC_URL}` | Database connection URL | `jdbc:postgresql://localhost:5432/${PROJECT_NAME}` |
 
-## 📝 Archivo requerido en tu proyecto
+## 📝 File required in your project
 
 ### `docker-compose.yml`
 
-Cada proyecto debe tener su propio `docker-compose.yml` en la raíz:
+Each project needs its own `docker-compose.yml` at the root:
 ```yaml
 version: '3.8'
 
@@ -138,7 +142,7 @@ services:
     image: ${DOCKER_IMAGE}
     container_name: ${APP_NAME}
     ports:
-      - "8080:8080"  # Cambia el primer puerto según tu necesidad
+      - "8080:8080"  # Change the first port as needed
     environment:
       - QUARKUS_HTTP_HOST=0.0.0.0
     restart: unless-stopped
@@ -154,96 +158,98 @@ services:
         max-file: "3"
 ```
 
-## 🔄 Flujo de ejecución
+## 🔄 Execution flow
 
-1. **Build** - Detecta Maven o Gradle, construye imagen nativa
-2. **Push** - Sube la imagen a Docker Hub
-3. **Deploy** - SSH al servidor, copia archivos y ejecuta deploy
+1. **Build** - Detects Maven or Gradle and builds the native image
+2. **Push** - Pushes the image to the registry
+3. **Deploy** - Connects to the server over SSH, copies the files and runs the deploy
 
-## 🛠️ Usar los scripts en el servidor
+## 🛠️ Using the scripts on the server
 ```bash
-# Ver estado de todas las apps
+# Show the status of all apps
 bash /tmp/deploy-scripts/status.sh
 
-# Verificar salud de una app
+# Check the health of an app
 bash /tmp/deploy-scripts/healthcheck.sh app1 quarkus-app1
 
-# Reiniciar una app manualmente
+# Restart an app manually
 cd /opt/apps/quarkus-app1
 docker-compose restart
 
-# Ver logs
+# Show logs
 docker-compose logs -f
 
-# Limpiar contenedores parados
+# Remove stopped containers
 docker container prune -f
 ```
 
-## 🔐 Generar credenciales
+## 🔐 Generating credentials
 
-### Docker Hub Token
-1. Ve a https://hub.docker.com/settings/security
-2. Click en "New Access Token"
-3. Dale un nombre: "github-actions"
-4. Copia el token completo en `DOCKER_PASSWORD`
+### Docker Hub token
+1. Go to https://hub.docker.com/settings/security
+2. Click "New Access Token"
+3. Name it, for example "github-actions"
+4. Copy the full token into `DOCKER_PASSWORD`
 
-### SSH Key
+### SSH key
 ```bash
 ssh-keygen -t ed25519 -f ~/.ssh/deploy_key -N ""
-cat ~/.ssh/deploy_key  # Copia en SSH_PRIVATE_KEY
-cat ~/.ssh/deploy_key.pub  # Agrega a ~/.ssh/authorized_keys en servidor
+cat ~/.ssh/deploy_key      # Copy into SSH_PRIVATE_KEY
+cat ~/.ssh/deploy_key.pub  # Add to ~/.ssh/authorized_keys on the server
 ```
 
-## 📦 Soporta Maven y Gradle
+## 📦 Maven and Gradle support
 
-El workflow detecta automáticamente:
+The workflow detects automatically:
 - `pom.xml` → Maven
-- `build.gradle` o `build.gradle.kts` → Gradle
+- `build.gradle` or `build.gradle.kts` → Gradle
 
 ## Troubleshooting
 
 ### Error: "docker-compose.yml not found"
 ```bash
-# Copia el archivo de ejemplo y personalízalo
+# Copy the example file and customize it
 cp docker-compose.example.yml docker-compose.yml
-# Edita los puertos y configuración según tu app
+# Adjust ports and configuration for your app
 ```
 
 ### Error: "Failed to authenticate with GHCR"
-1. Verifica que `GHCR_USERNAME` sea tu usuario de GitHub
-2. Crea un Personal Access Token con permisos `write:packages`
-3. Guárdalo en `GHCR_PAT`
+1. Check that `GHCR_USERNAME` is your GitHub username
+2. Create a Personal Access Token with `write:packages`
+3. Store it in `GHCR_PAT`
 
-### Error: "No se pudo descargar la imagen"
-1. Verifica que la imagen existe en el registry
-2. Confirma que los secrets de autenticación están configurados
-3. Revisa que el workflow de build se ejecutó correctamente
+### Error: "Could not pull the image"
+1. Check that the image exists in the registry
+2. Confirm the authentication secrets are configured
+3. Check that the build workflow ran successfully
 
 ### Error: "SSH connection failed"
 ```bash
-# Genera una nueva SSH key
+# Generate a new SSH key
 ssh-keygen -t ed25519 -f ~/.ssh/deploy_key -N ""
 
-# Copia la clave pública al servidor
+# Copy the public key to the server
 ssh-copy-id -i ~/.ssh/deploy_key.pub user@server
 
-# Usa la clave privada en SSH_PRIVATE_KEY
+# Use the private key in SSH_PRIVATE_KEY
 cat ~/.ssh/deploy_key
 ```
 
-### Verificar deployment
+### Verifying a deployment
 ```bash
-# En el servidor, ve al directorio del proyecto
-cd /opt/apps/tu-proyecto
+# On the server, go to the project directory
+cd /opt/apps/your-project
 
-# Ver estado de contenedores
+# Show container status
 docker-compose ps
 
-# Ver logs
+# Show logs
 docker-compose logs -f
 
-# Reiniciar si es necesario
+# Restart if needed
 docker-compose restart
 ```
 
-## 📁 Estructura en el servidor
+---
+
+If these templates save you time, a ⭐ helps other Quarkus developers find them.
